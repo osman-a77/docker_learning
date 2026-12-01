@@ -92,8 +92,7 @@ Build and tag it:
 docker build -t my-flask-app:multistage .
 ```
 
-<!-- SCREENSHOT: docker build output completing successfully -->
-![Multi-stage build output](docs/screenshots/01-multistage-build.png)
+
 
 
 
@@ -130,8 +129,7 @@ docker compose up
 
 Then visit <http://localhost:5000>.
 
-<!-- SCREENSHOT: docker compose up output with both containers starting -->
-![Compose startup](docs/screenshots/03-intro-compose-up.png)
+
 
 <!-- SCREENSHOT: browser showing "Hello, World! MySQL version: 8.x.x" -->
 ![Hello World with MySQL version](docs/screenshots/04-intro-hello-mysql.png)
