@@ -81,7 +81,8 @@ These tasks are in the [`hello_flask`](hello_flask) folder. I completed them fir
 A multi-stage build uses more than one `FROM` instruction in the same Dockerfile. Mine has two stages:
 
 - **Stage one (build):** starts from `python:3.8-slim`, installs a compiler (`gcc`) and the MariaDB development libraries, copies in the code, and runs `pip install flask mysqlclient`. The `mysqlclient` package has to be compiled, which is why the build tools are needed.
-- **Stage two (production):** starts again from a clean `python:3.8-slim`, copies the app across from the first stage with `COPY --from`, exposes port 5000 and runs `python app.py`.
+- **Stage two (production):** starts again from a clean `python:3.8-slim` and installs only `libmariadb3`, the small runtime library that `mysqlclient` needs. It then copies in the installed Python packages (`site-packages`) and the app code from stage one, exposes port 5000 and runs `python app.py`.
+
 
 **Why bother?** The compiler and development headers are only useful while installing packages. By leaving them behind in the first stage, the final image is smaller and has less in it that could go wrong.
 
