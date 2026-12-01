@@ -6,7 +6,7 @@
 
 
 # Stage one: Build stage
-FROM python:3.8-slim as build
+FROM python:3.8-slim as Build
 
 WORKDIR /app
 
@@ -27,6 +27,9 @@ FROM python:3.8-slim
 
 WORKDIR /app
 
+RUN apt-get update && apt-get install -y libmariadb3 && rm -rf /var/lib/apt/lists/*
+
+COPY --from=Build /usr/local/lib/python3.8/site-packages /usr/local/lib/python3.8/site-packages
 COPY --from=Build /app /app
 
 EXPOSE 5000
